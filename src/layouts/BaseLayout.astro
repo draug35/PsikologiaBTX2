@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { sitePath } from "../lib/paths";
 
 const { title, description = "Psikologia BTX2 ikasgaia jarraitzeko webgunea." } = Astro.props;
 ---
@@ -14,14 +15,14 @@ const { title, description = "Psikologia BTX2 ikasgaia jarraitzeko webgunea." } 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Psikologia BTX2 hasiera">
+      <a class="brand" href={sitePath("/")} aria-label="Psikologia BTX2 hasiera">
         <span class="brand-mark">Ψ</span>
         <span>Psikologia BTX2</span>
       </a>
       <nav class="main-nav" aria-label="Nabigazio nagusia">
-        <a href="/ikasturtea/">Ikasturtea</a>
-        <a href="/proiektuak/">Proiektuak</a>
-        <a href="/ebaluazioa/">Ebaluazioa</a>
+        <a href={sitePath("/ikasturtea/")}>Ikasturtea</a>
+        <a href={sitePath("/proiektuak/")}>Proiektuak</a>
+        <a href={sitePath("/ebaluazioa/")}>Ebaluazioa</a>
       </nav>
     </header>
     <main>

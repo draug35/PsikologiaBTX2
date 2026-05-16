@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import UnitCard from "../components/UnitCard.astro";
 import MaterialList from "../components/MaterialList.astro";
 import { evaluations, introMaterial, projects, publicAssessment, units } from "../data/course";
+import { sitePath } from "../lib/paths";
 
 const readyUnits = units.filter((unit) => unit.status === "prest");
 ---
@@ -16,7 +17,7 @@ const readyUnits = units.filter((unit) => unit.status === "prest");
         Geure burua eta besteak hobeto ulertzeko, emozioak eta erabakiak kudeatzeko, eta eguneroko bizitzari pentsamendu kritikoagoz begiratzeko ikasgaia.
       </p>
       <div class="hero-actions">
-        <a class="button primary" href="/ikasturtea/">Ikasturtea ikusi</a>
+        <a class="button primary" href={sitePath("/ikasturtea/")}>Ikasturtea ikusi</a>
         <a class="button secondary" href={introMaterial.url} target="_blank" rel="noreferrer">Aurkezpena ireki</a>
       </div>
     </div>
@@ -24,7 +25,7 @@ const readyUnits = units.filter((unit) => unit.status === "prest");
       <h2>Ikasturtearen antolakuntza</h2>
       <div class="evaluation-stack">
         {evaluations.map((evaluation) => (
-          <a href={`/ikasturtea/#ebaluazioa-${evaluation.id}`}>
+          <a href={sitePath(`/ikasturtea/#ebaluazioa-${evaluation.id}`)}>
             <strong>{evaluation.title}</strong>
             <span>{units.filter((unit) => unit.evaluation === evaluation.id).length} unitate</span>
           </a>
@@ -56,7 +57,7 @@ const readyUnits = units.filter((unit) => unit.status === "prest");
       <ul class="check-list">
         {publicAssessment.map((criterion) => <li>{criterion}</li>)}
       </ul>
-      <a class="text-link" href="/ebaluazioa/">Irizpideak zabaldu</a>
+      <a class="text-link" href={sitePath("/ebaluazioa/")}>Irizpideak zabaldu</a>
     </aside>
   </section>
 
@@ -71,7 +72,7 @@ const readyUnits = units.filter((unit) => unit.status === "prest");
           <p class="eyebrow">{project.evaluation}. ebaluazioa</p>
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
-          <a class="text-link" href="/proiektuak/">Proiektuak ikusi</a>
+          <a class="text-link" href={sitePath("/proiektuak/")}>Proiektuak ikusi</a>
         </article>
       ))}
     </div>

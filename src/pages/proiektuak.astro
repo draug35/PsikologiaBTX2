@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MaterialList from "../components/MaterialList.astro";
 import { projects, units } from "../data/course";
+import { sitePath } from "../lib/paths";
 
 const projectUnits = units.filter((unit) => ["13-nor-naiz-ni", "14-katarsia-errege-kopa-2026"].includes(unit.id));
 ---
@@ -32,7 +33,7 @@ const projectUnits = units.filter((unit) => ["13-nor-naiz-ni", "14-katarsia-erre
             <h2>{unit.title}</h2>
             <p>{unit.summary}</p>
           </div>
-          <a class="button secondary" href={`/unitateak/${unit.id}/`}>Unitatea ireki</a>
+          <a class="button secondary" href={sitePath(`/unitateak/${unit.id}/`)}>Unitatea ireki</a>
         </article>
       ))}
     </div>
