@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import UnitCard from "../components/UnitCard.astro";
+import MaterialList from "../components/MaterialList.astro";
+import { evaluations, introMaterial, projects, publicAssessment, units } from "../data/course";
+
+const readyUnits = units.filter((unit) => unit.status === "prest");
+---
+
+<BaseLayout title="Hasiera">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">2. Batxilergoa</p>
+      <h1>Psikologia BTX2</h1>
+      <p class="hero-copy">
+        Geure burua eta besteak hobeto ulertzeko, emozioak eta erabakiak kudeatzeko, eta eguneroko bizitzari pentsamendu kritikoagoz begiratzeko ikasgaia.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/ikasturtea/">Ikasturtea ikusi</a>
+        <a class="button secondary" href={introMaterial.url} target="_blank" rel="noreferrer">Aurkezpena ireki</a>
+      </div>
+    </div>
+    <aside class="course-panel" aria-label="Ikasturtearen laburpena">
+      <h2>Ikasturtearen antolakuntza</h2>
+      <div class="evaluation-stack">
+        {evaluations.map((evaluation) => (
+          <a href={`/ikasturtea/#ebaluazioa-${evaluation.id}`}>
+            <strong>{evaluation.title}</strong>
+            <span>{units.filter((unit) => unit.evaluation === evaluation.id).length} unitate</span>
+          </a>
+        ))}
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Hasierako materiala</p>
+      <h2>Ikasgaia kokatzeko</h2>
+    </div>
+    <MaterialList materials={[introMaterial]} />
+  </section>
+
+  <section class="section split">
+    <div>
+      <div class="section-heading">
+        <p class="eyebrow">Prest dauden unitateak</p>
+        <h2>Hasteko ibilbidea</h2>
+      </div>
+      <div class="card-grid">
+        {readyUnits.slice(0, 6).map((unit) => <UnitCard unit={unit} />)}
+      </div>
+    </div>
+    <aside class="note-panel">
+      <h2>Ebaluazio irizpideak</h2>
+      <ul class="check-list">
+        {publicAssessment.map((criterion) => <li>{criterion}</li>)}
+      </ul>
+      <a class="text-link" href="/ebaluazioa/">Irizpideak zabaldu</a>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">Proiektuak</p>
+      <h2>Ikasitakoa egoera errealetara eramateko</h2>
+    </div>
+    <div class="project-row">
+      {projects.map((project) => (
+        <article class="project-card">
+          <p class="eyebrow">{project.evaluation}. ebaluazioa</p>
+          <h3>{project.title}</h3>
+          <p>{project.summary}</p>
+          <a class="text-link" href="/proiektuak/">Proiektuak ikusi</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

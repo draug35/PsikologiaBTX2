@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MaterialList from "../../components/MaterialList.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { units } from "../../data/course";
+
+export function getStaticPaths() {
+  return units.map((unit) => ({
+    params: { id: unit.id },
+    props: { unit }
+  }));
+}
+
+const { unit } = Astro.props;
+---
+
+<BaseLayout title={unit.title} description={unit.summary}>
+  <article class="unit-page">
+    <header class="unit-hero">
+      <div>
+        <p class="eyebrow">{unit.evaluation}. ebaluazioa</p>
+        <h1>{unit.title}</h1>
+        <p>{unit.summary}</p>
+      </div>
+      <StatusBadge status={unit.status} />
+    </header>
+
+    <section class="question-band">
+      <p class="eyebrow">Galdera gidaria</p>
+      <h2>{unit.guidingQuestion}</h2>
+    </section>
+
+    <div class="unit-layout">
+      <div class="unit-main">
+        <section class="content-section">
+          <h2>Helburuak</h2>
+          <ul class="check-list">
+            {unit.objectives.map((item: string) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="content-section">
+          <h2>Ideia nagusiak</h2>
+          <ul class="check-list">
+            {unit.keyIdeas.map((item: string) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="content-section">
+          <h2>Gelako jarduerak</h2>
+          <ul class="plain-list">
+            {unit.activities.map((item: string) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="content-section">
+          <h2>Zer entregatu edo jakin</h2>
+          <ul class="plain-list">
+            {unit.deliverables.map((item: string) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <aside class="resource-panel">
+        <h2>Materialak</h2>
+        <MaterialList materials={unit.materials} />
+        <p class="privacy-note">Material hauek ikasgelarako baliabide publikoak dira. Barneko ebaluazio-probak ez dira hemen agertzen.</p>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

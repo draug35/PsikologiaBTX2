@@ -1,0 +1,34 @@
+---
+import "../styles/global.css";
+
+const { title, description = "Psikologia BTX2 ikasgaia jarraitzeko webgunea." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="eu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title ? `${title} · Psikologia BTX2` : "Psikologia BTX2"}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Psikologia BTX2 hasiera">
+        <span class="brand-mark">Ψ</span>
+        <span>Psikologia BTX2</span>
+      </a>
+      <nav class="main-nav" aria-label="Nabigazio nagusia">
+        <a href="/ikasturtea/">Ikasturtea</a>
+        <a href="/proiektuak/">Proiektuak</a>
+        <a href="/ebaluazioa/">Ebaluazioa</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>Ikasmaterialen mapa publikoa. Azterketak, inkesten erantzunak eta barne-materialak ez dira hemen argitaratzen.</p>
+    </footer>
+  </body>
+</html>

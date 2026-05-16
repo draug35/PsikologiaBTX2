@@ -1,0 +1,11 @@
+---
+const labels = {
+  prest: "Prest",
+  prestatzen: "Prestatzen",
+  laster: "Laster"
+};
+
+const { status } = Astro.props as { status: keyof typeof labels };
+---
+
+<span class={`status status-${status}`}>{labels[status]}</span>

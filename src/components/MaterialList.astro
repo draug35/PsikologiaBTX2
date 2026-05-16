@@ -1,0 +1,22 @@
+---
+import type { Material } from "../data/course";
+
+const { materials } = Astro.props as { materials: Material[] };
+---
+
+{
+  materials.length > 0 ? (
+    <ul class="material-list">
+      {materials.map((material) => (
+        <li>
+          <a href={material.url} target="_blank" rel="noreferrer">
+            <span class="material-type">{material.type}</span>
+            <span>{material.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="muted">Material publikoa gehitzeko dago.</p>
+  )
+}

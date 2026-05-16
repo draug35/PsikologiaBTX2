@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MaterialList from "../components/MaterialList.astro";
+import { projects, units } from "../data/course";
+
+const projectUnits = units.filter((unit) => ["13-nor-naiz-ni", "14-katarsia-errege-kopa-2026"].includes(unit.id));
+---
+
+<BaseLayout title="Proiektuak">
+  <section class="page-hero">
+    <p class="eyebrow">Aplikazioa</p>
+    <h1>Proiektuak</h1>
+    <p>Ikasitakoa harremanetan, identitatean, emozio kolektiboetan eta egoera errealetan aplikatzeko lanak.</p>
+  </section>
+
+  <section class="section">
+    <div class="project-list">
+      {projects.map((project) => (
+        <article class="wide-card">
+          <div>
+            <p class="eyebrow">{project.evaluation}. ebaluazioa</p>
+            <h2>{project.title}</h2>
+            <p>{project.summary}</p>
+          </div>
+          <MaterialList materials={project.materials} />
+        </article>
+      ))}
+      {projectUnits.map((unit) => (
+        <article class="wide-card">
+          <div>
+            <p class="eyebrow">{unit.evaluation}. ebaluazioa</p>
+            <h2>{unit.title}</h2>
+            <p>{unit.summary}</p>
+          </div>
+          <a class="button secondary" href={`/unitateak/${unit.id}/`}>Unitatea ireki</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

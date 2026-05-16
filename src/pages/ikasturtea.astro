@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import UnitCard from "../components/UnitCard.astro";
+import { evaluations, units } from "../data/course";
+---
+
+<BaseLayout title="Ikasturtea">
+  <section class="page-hero">
+    <p class="eyebrow">Mapa osoa</p>
+    <h1>Ikasturtea</h1>
+    <p>Unitate guztiak ebaluazioka antolatuta. Prest daudenak ireki eta materialak zuzenean kontsulta ditzakezu.</p>
+  </section>
+
+  <section class="section">
+    {evaluations.map((evaluation) => (
+      <div class="evaluation-block" id={`ebaluazioa-${evaluation.id}`}>
+        <div class="section-heading">
+          <p class="eyebrow">{evaluation.title}</p>
+          <h2>{evaluation.description}</h2>
+        </div>
+        <div class="card-grid">
+          {units.filter((unit) => unit.evaluation === evaluation.id).map((unit) => <UnitCard unit={unit} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import StatusBadge from "./StatusBadge.astro";
+import type { Unit } from "../data/course";
+
+const { unit } = Astro.props as { unit: Unit };
+---
+
+<article class="unit-card">
+  <div class="unit-card-top">
+    <p class="eyebrow">{unit.evaluation}. ebaluazioa</p>
+    <StatusBadge status={unit.status} />
+  </div>
+  <h3><a href={`/unitateak/${unit.id}/`}>{unit.title}</a></h3>
+  <p>{unit.summary}</p>
+  <a class="text-link" href={`/unitateak/${unit.id}/`}>Unitatea ireki</a>
+</article>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { publicAssessment } from "../data/course";
+---
+
+<BaseLayout title="Ebaluazioa">
+  <section class="page-hero">
+    <p class="eyebrow">Irizpide publikoak</p>
+    <h1>Ebaluazioa</h1>
+    <p>Ebaluazioaren ikuspegi orokorra. Proba zehatzak eta barneko dokumentuak ez dira web publikoan argitaratzen.</p>
+  </section>
+
+  <section class="section split">
+    <div class="content-section">
+      <h2>Kontuan hartuko dena</h2>
+      <ul class="check-list large">
+        {publicAssessment.map((criterion) => <li>{criterion}</li>)}
+      </ul>
+    </div>
+    <aside class="note-panel">
+      <h2>Ohiko pisuak</h2>
+      <div class="score-grid">
+        <span>Kontrola</span><strong>%20</strong>
+        <span>Azterketa</span><strong>%20</strong>
+        <span>Lan ezberdinak</span><strong>%40</strong>
+        <span>Gelako jarrera</span><strong>%20</strong>
+      </div>
+      <p class="muted">Datak eta lan zehatzak irakasleak ikasturtean zehar baieztatuko ditu.</p>
+    </aside>
+  </section>
+</BaseLayout>
