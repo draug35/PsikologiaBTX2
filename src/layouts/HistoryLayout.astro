@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+import { sitePath } from "../lib/paths";
+
+const {
+  title,
+  description = "Historia PAU / EBaU azterketa prestatzeko gida praktikoa."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="eu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title ?? "Historia PAU / EBaU Gida"}</title>
+  </head>
+  <body class="history-site">
+    <header class="site-header history-header">
+      <a class="brand" href={sitePath("/historia-pau/")} aria-label="Historia PAU / EBaU gida">
+        <span class="brand-mark history-brand-mark">H</span>
+        <span>Historia PAU / EBaU</span>
+      </a>
+      <nav class="main-nav" aria-label="Gidaren nabigazioa">
+        <a href={sitePath("/historia-pau/#azterketa")}>Azterketa</a>
+        <a href={sitePath("/historia-pau/#materialak")}>Materialak</a>
+        <a href={sitePath("/historia-pau/#metodoa")}>Metodoa</a>
+        <a href={sitePath("/historia-pau/#kontrola")}>Kontrola</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer history-footer">
+      <p>PAU / EBaU Historia prestatzeko gida praktikoa.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,429 @@
+---
+import HistoryLayout from "../layouts/HistoryLayout.astro";
+
+const examParts = [
+  {
+    id: "A",
+    title: "Akatsak eta kronologia",
+    goal: "Azkar, garbi eta zehatz erantzutea.",
+    moves: [
+      "Akatsa identifikatu: data, pertsonaia, kontzeptua, legea, kausa edo garaia.",
+      "Zuzenketa laburra eman, azalpen luzeetan galdu gabe.",
+      "Kronologia arrazoitu: gertaerak prozesu baten barruan ordenatu."
+    ]
+  },
+  {
+    id: "B",
+    title: "Iturri historikoaren analisia",
+    goal: "Iturria testuinguru historiko batean kokatu eta haren esanahia azaltzea.",
+    moves: [
+      "Identifikatu mota, egilea edo erakundea, garaia, hartzailea eta helburua.",
+      "Ideia nagusia zure hitzekin laburtu, iturria kopiatu gabe.",
+      "Azaldu zer prozesu, gatazka, aldaketa edo erakunde historiko islatzen duen."
+    ]
+  },
+  {
+    id: "C",
+    title: "Garapen-galdera",
+    goal: "Gai bat modu historikoan, ordenatuan eta arrazoituan garatzea.",
+    moves: [
+      "Sarrera laburra: noiz, non, zein prozesutan eta zergatik den garrantzitsua.",
+      "Hiru bloke nagusi antolatu, bakoitza ideia historiko batekin.",
+      "Amaieran ondorio historikoa eman, galderari zentzua itzuliz."
+    ]
+  }
+];
+
+const excellenceCriteria = [
+  {
+    title: "Hiztegia",
+    text: "Kontzeptu historikoak zehaztasunez erabili: liberalismoa, subiranotasun nazionala, foruak, autarkia, desarrollismoa, Trantsizioa edo demokrazia parlamentarioa."
+  },
+  {
+    title: "Sakontasuna",
+    text: "Ez da gehiago idaztea: kausak, ondorioak eta prozesuak lotzea da. Datuak azalpen bihurtu behar dira."
+  },
+  {
+    title: "Testuinguratzea",
+    text: "Gertaerak ez dira espazio hutsean gertatzen. Kokatu noiz, non, zer zetorren lehenago eta zer ekarri zuen gero."
+  },
+  {
+    title: "Zehaztasuna",
+    text: "Galderari erantzun. Ez bota dakizun guztia. Aukeratu kontzeptuak, adibideak eta datak galderaren bihotzaren arabera."
+  }
+];
+
+const timeline = [
+  ["1808", "Independentzia Gerraren hasiera eta Antzinako Erregimenaren krisi politikoa."],
+  ["1812", "Cadizko Konstituzioa: subiranotasun nazionala eta monarkia konstituzionala."],
+  ["1833", "Fernando VII.aren heriotza eta Lehen Karlistaldiaren hasiera."],
+  ["1839", "Bergarako Besarkada eta foruen auziaren lehen moldaketa handia."],
+  ["1876", "Bigarren Karlistaldiaren amaiera eta foruen abolizioa."],
+  ["1878", "Kontzertu Ekonomikoaren sorrera."],
+  ["1898", "Kolonien galera eta Errestaurazioaren krisi moral-politikoa."],
+  ["1923", "Primo de Riveraren estatu-kolpea."],
+  ["1931", "II. Errepublikaren aldarrikapena."],
+  ["1936", "Gerra Zibilaren hasiera."],
+  ["1939", "Gerra Zibilaren amaiera eta frankismoaren finkapena."],
+  ["1959", "Egonkortze Plana eta desarrollismoaren hasiera."],
+  ["1975", "Francoren heriotza."],
+  ["1978", "Konstituzioa eta autonomia-estatuaren eraikuntza."],
+  ["1982", "PSOEren garaipena eta demokrazia liberalaren finkapenaren etapa berria."]
+];
+
+const topicQuestions = [
+  "Zein da gai honen ideia nagusia?",
+  "Zein dira kausa nagusiak, eta nola funtzionatzen dute?",
+  "Zein ondorio ekonomiko, sozial, politiko edo kultural ditu?",
+  "Nola lotzen da aurreko eta ondorengo prozesuekin?"
+];
+
+const formula = ["Kokatu", "Azaldu", "Lotu", "Zehaztu", "Ondorioztatu"];
+
+const studySheet = [
+  "Ideia nagusia esaldi batean.",
+  "5-8 data edo mugarri.",
+  "10-15 kontzeptu giltzarri.",
+  "Kausak, esaldi bidez azalduak.",
+  "Ondorioak: ekonomikoak, sozialak, politikoak eta kulturalak.",
+  "Beste gaiekin loturak: zer dator lehenago eta zer geroago.",
+  "C galdera baterako eskema: sarrera, hiru bloke eta ondorioa.",
+  "B atalerako testuinguru-esaldi erabilgarriak."
+];
+
+const commonMistakes = [
+  "Galdera ez irakurtzea eta eskatutakoa ez erantzutea.",
+  "Gai osoa botatzea, aukeratu gabe.",
+  "Data eta garaiak nahastea.",
+  "Hiztegi lausoa erabiltzea: jendea, gauzak, arazoak, aldaketak.",
+  "Zerrendatzea, baina ez azaltzea.",
+  "Ondorio historikorik gabe amaitzea."
+];
+
+const sentenceBanks = [
+  {
+    title: "Gaia kokatzeko",
+    sentences: [
+      "Prozesu hau kokatu behar da...",
+      "Gertaera hau ulertzeko, kontuan hartu behar da...",
+      "Euskal Herriaren kasuan, berezitasun nagusia..."
+    ]
+  },
+  {
+    title: "Kausak azaltzeko",
+    sentences: [
+      "Horren atzean hainbat faktore zeuden...",
+      "Ezin da ulertu... gabe",
+      "Faktore politiko, sozial eta ekonomikoek bat egin zuten..."
+    ]
+  },
+  {
+    title: "Ondorioak eta loturak egiteko",
+    sentences: [
+      "Horren ondorioz...",
+      "Aldi berean...",
+      "Prozesu horrek ekarri zuen...",
+      "Horrek azaltzen du zergatik..."
+    ]
+  },
+  {
+    title: "Ondorioa egiteko",
+    sentences: [
+      "Azken batean...",
+      "Laburbilduz...",
+      "Beraz, prozesu honen garrantzia...",
+      "Hori dela eta, gai hau funtsezkoa da ulertzeko..."
+    ]
+  }
+];
+
+const finalChecklist = [
+  "Gai bakoitzaren ideia nagusia esateko gai naiz.",
+  "Gai bakoitza kronologikoki kokatzen dut.",
+  "Gai bakoitzeko 8-10 kontzeptu giltzarri erabiltzen ditut.",
+  "Kausak eta ondorioak bereizten eta azaltzen ditut.",
+  "Gaiak elkarrekin lotzen ditut.",
+  "B atalean iturria identifikatu, kokatu eta azaldu dezaket.",
+  "C atalean sarrera, hiru bloke eta ondorioa eraikitzen ditut.",
+  "Nire akats tipikoak ezagutzen ditut eta kontrolatzeko estrategia dut."
+];
+
+const slideMaterials = [
+  {
+    title: "PAU Historia azterketaren egitura 2025-2026",
+    description: "Azterketaren atalak, logika eta erantzuteko modua kokatzeko aurkezpena.",
+    url: "https://docs.google.com/presentation/d/1kEur-onDu0JER6Mkm8vRwq7sjXQQb5oRHn5tVwvwpNU/edit",
+    embedUrl: "https://docs.google.com/presentation/d/1kEur-onDu0JER6Mkm8vRwq7sjXQQb5oRHn5tVwvwpNU/embed?start=false&loop=false&delayms=3000"
+  },
+  {
+    title: "EBaU Prestaketa: eskemak eta kronologia",
+    description: "Prozesuak, loturak eta mugarri kronologikoak errepasatzeko materiala.",
+    url: "https://docs.google.com/presentation/d/1AHwQ7xpJWGHIGkUl7yFc8gqTUR45Yhgs0orRQB-8DjE/edit",
+    embedUrl: "https://docs.google.com/presentation/d/1AHwQ7xpJWGHIGkUl7yFc8gqTUR45Yhgs0orRQB-8DjE/embed?start=false&loop=false&delayms=3000"
+  }
+];
+---
+
+<HistoryLayout
+  title="PAU / EBaU Historia Gida"
+  description="Historia PAU / EBaU azterketa prestatzeko gida praktikoa: nola ikasi, nola pentsatu eta nola erantzun bikaintasunez."
+>
+  <section class="history-hero">
+    <div class="history-hero-copy">
+      <p class="eyebrow">PAU / EBaU Historia</p>
+      <h1>Azterketan puntuak irabazteko gida</h1>
+      <p>
+        Ez da nahikoa historia jakitea. Azterketan baloratuko dena da dakizuna galdera zehatz bati
+        modu ordenatuan, historikoan eta arrazoituan erantzuteko gaitasuna.
+      </p>
+      <div class="guide-actions" aria-label="Gidako atal nagusiak">
+        <a class="button primary" href="#azterketa">Azterketa ulertu</a>
+        <a class="button secondary" href="#metodoa">Metodoa</a>
+        <a class="button secondary" href="#kontrola">Azken kontrola</a>
+      </div>
+    </div>
+    <aside class="exam-map" aria-label="Azterketaren mapa">
+      <p class="eyebrow">Egitura</p>
+      <div class="exam-map-row">
+        <strong>A</strong>
+        <span>Akatsak eta kronologia</span>
+      </div>
+      <div class="exam-map-row">
+        <strong>B</strong>
+        <span>Iturri historikoaren analisia</span>
+      </div>
+      <div class="exam-map-row">
+        <strong>C</strong>
+        <span>Garapen-galdera</span>
+      </div>
+      <p class="exam-map-note">B eta C ataletan gakoa: hiztegia, sakontasuna, testuinguratzea eta zehaztasuna.</p>
+    </aside>
+  </section>
+
+  <nav class="guide-nav" aria-label="Gidaren atal azkarrak">
+    <a href="#azterketa">Azterketa</a>
+    <a href="#materialak">Materialak</a>
+    <a href="#ikasi">Nola ikasi</a>
+    <a href="#atalak">A/B/C</a>
+    <a href="#formula">Formula</a>
+    <a href="#akatsak">Akatsak</a>
+    <a href="#kontrola">Kontrola</a>
+  </nav>
+
+  <section class="section guide-section" id="materialak">
+    <div class="section-heading">
+      <p class="eyebrow">0. material osagarriak</p>
+      <h2>Bi aurkezpenak hemen bertan</h2>
+      <p class="muted">Aurrebista ikusi edo aurkezpena Google Slides-en ireki dezakezu.</p>
+    </div>
+    <div class="slides-resource-grid">
+      {slideMaterials.map((material) => (
+        <article class="slide-resource">
+          <div class="slide-frame">
+            <iframe
+              src={material.embedUrl}
+              title={material.title}
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="slide-resource-copy">
+            <h3>{material.title}</h3>
+            <p>{material.description}</p>
+            <a class="button secondary" href={material.url} target="_blank" rel="noreferrer">Aurkezpena ireki</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section" id="azterketa">
+    <div class="section-heading">
+      <p class="eyebrow">1. logika nagusia</p>
+      <h2>Azterketa ez da memoria hutsezko proba bat</h2>
+    </div>
+    <div class="principle-grid">
+      <article>
+        <span>1</span>
+        <h3>Ulertu</h3>
+        <p>Zer gertatu zen eta zergatik gertatu zen azaldu behar da, ez datuak bakarrik errepikatu.</p>
+      </article>
+      <article>
+        <span>2</span>
+        <h3>Kokatu</h3>
+        <p>Gertaera bakoitza garai, espazio eta prozesu historiko zabalago batean sartu.</p>
+      </article>
+      <article>
+        <span>3</span>
+        <h3>Lotu</h3>
+        <p>Kausak, ondorioak, talde sozialak, ideiak eta erakundeak elkarren artean konektatu.</p>
+      </article>
+      <article>
+        <span>4</span>
+        <h3>Erantzun</h3>
+        <p>Galderari zuzenean heldu. Ez idatzi dakizun guztia: idatzi behar dena.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section guide-section" id="ikasi">
+    <div class="section-heading">
+      <p class="eyebrow">2. ikasteko mapa</p>
+      <h2>Gaiak ez dira uharteak: prozesuen arteko kateak dira</h2>
+    </div>
+    <div class="process-chain">
+      <p>Antzinako Erregimenaren krisia</p>
+      <p>Estatu liberalaren eraikuntza</p>
+      <p>Foruen auzia eta Kontzertu Ekonomikoa</p>
+      <p>Industrializazioa eta gizarte plural berria</p>
+      <p>Errestaurazioaren krisia</p>
+      <p>II. Errepublika eta Gerra Zibila</p>
+      <p>Frankismoa</p>
+      <p>Trantsizioa eta 1982tik aurrerako demokrazia</p>
+    </div>
+    <div class="question-grid">
+      {topicQuestions.map((question, index) => (
+        <article>
+          <span>{index + 1}</span>
+          <h3>{question}</h3>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section">
+    <div class="section-heading">
+      <p class="eyebrow">3. bikaintasun irizpideak</p>
+      <h2>Erantzun bikain batek lau ezaugarri ditu</h2>
+    </div>
+    <div class="rubric-grid">
+      {excellenceCriteria.map((criterion) => (
+        <article>
+          <h3>{criterion.title}</h3>
+          <p>{criterion.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section" id="atalak">
+    <div class="section-heading">
+      <p class="eyebrow">4. atal bakoitzean zer egin</p>
+      <h2>A, B eta C atalak ez dira berdin erantzuten</h2>
+    </div>
+    <div class="exam-part-grid">
+      {examParts.map((part) => (
+        <article class="exam-part">
+          <div class="part-letter">{part.id}</div>
+          <h3>{part.title}</h3>
+          <p class="muted">{part.goal}</p>
+          <ul class="check-list">
+            {part.moves.map((move) => <li>{move}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section" id="formula">
+    <div class="formula-band">
+      <div>
+        <p class="eyebrow">5. erantzunaren formula</p>
+        <h2>Kokatu + azaldu + lotu + zehaztu + ondorioztatu</h2>
+        <p>
+          Formula ez da mekanikoa, baina bai oso erabilgarria: galdera irakurri, egitura pentsatu,
+          kontzeptuak aukeratu eta amaieran esanahi historikoa bildu.
+        </p>
+      </div>
+      <ol class="formula-list">
+        {formula.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section guide-section" id="metodoa">
+    <div class="section-heading">
+      <p class="eyebrow">6. metodo praktikoa</p>
+      <h2>Gai bakoitzerako orri bakarreko fitxa egin</h2>
+    </div>
+    <div class="method-layout">
+      <div class="content-section">
+        <h3>Fitxak eduki behar duena</h3>
+        <ul class="check-list large">
+          {studySheet.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <aside class="note-panel">
+        <h3>Entrenamendua</h3>
+        <ol class="number-list">
+          <li>Azaldu gaia ahots altuan 3 minututan.</li>
+          <li>Egin eskema begiratu gabe.</li>
+          <li>Idatzi sarrera bat eta ondorio bat.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section guide-section">
+    <div class="section-heading">
+      <p class="eyebrow">7. kronologia minimoa</p>
+      <h2>Data batzuk historiaren zutabeak dira</h2>
+    </div>
+    <div class="timeline-grid">
+      {timeline.map(([year, text]) => (
+        <article>
+          <strong>{year}</strong>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section" id="akatsak">
+    <div class="section-heading">
+      <p class="eyebrow">8. arrisku nagusiak</p>
+      <h2>Ohiko akatsak kontrolatzea puntuak irabaztea da</h2>
+    </div>
+    <div class="mistake-list">
+      {commonMistakes.map((mistake, index) => (
+        <article>
+          <strong>{String(index + 1).padStart(2, "0")}</strong>
+          <p>{mistake}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section">
+    <div class="section-heading">
+      <p class="eyebrow">9. esaldi erabilgarriak</p>
+      <h2>Ez kopiatzeko, erantzunak eraikitzeko baizik</h2>
+    </div>
+    <div class="sentence-grid">
+      {sentenceBanks.map((bank) => (
+        <article>
+          <h3>{bank.title}</h3>
+          <ul class="plain-list">
+            {bank.sentences.map((sentence) => <li>{sentence}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section" id="kontrola">
+    <div class="final-check">
+      <div>
+        <p class="eyebrow">10. azterketara joan aurretik</p>
+        <h2>Azken kontrol zerrenda</h2>
+        <p>
+          Estrategiarekin joan: galdera irakurri, eskatutakoa identifikatu, egitura pentsatu,
+          kontzeptuak aukeratu, ordenaz idatzi eta ondorio batekin amaitu.
+        </p>
+      </div>
+      <ul class="check-list large">
+        {finalChecklist.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</HistoryLayout>

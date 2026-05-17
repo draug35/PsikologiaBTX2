@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eclipse | Dossier de dirección</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #06080d;
+      --bg-2: #0b1018;
+      --panel: rgba(18, 25, 36, 0.82);
+      --panel-2: rgba(10, 15, 23, 0.92);
+      --line: rgba(154, 178, 205, 0.18);
+      --line-strong: rgba(196, 216, 240, 0.34);
+      --text: #e7edf2;
+      --muted: #aab5c2;
+      --dim: #788493;
+      --red: #b84b48;
+      --red-soft: rgba(184, 75, 72, 0.16);
+      --amber: #d6a84f;
+      --amber-soft: rgba(214, 168, 79, 0.14);
+      --blue: #7db7d6;
+      --blue-soft: rgba(125, 183, 214, 0.14);
+      --green: #6ba889;
+      --green-soft: rgba(107, 168, 137, 0.14);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+      --radius: 8px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(180deg, rgba(9, 15, 24, 0.92), rgba(6, 8, 13, 0.96)),
+        radial-gradient(circle at 78% 12%, rgba(184, 75, 72, 0.12), transparent 34%),
+        radial-gradient(circle at 16% 18%, rgba(125, 183, 214, 0.10), transparent 26%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), transparent 72%);
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    .site-shell {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 0 24px 54px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -24px;
+      padding: 14px 24px 12px;
+      background: rgba(6, 8, 13, 0.88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand-kicker,
+    .eyebrow,
+    .terminal-label,
+    .meta,
+    .badge,
+    .nav-link,
+    .section-code,
+    .threat-level,
+    .system-tag {
+      font-family: var(--mono);
+      text-transform: uppercase;
+    }
+
+    .brand-kicker {
+      margin: 0 0 2px;
+      color: var(--blue);
+      font-size: 0.74rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: 4.9rem;
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .current-state {
+      justify-self: end;
+      display: grid;
+      gap: 5px;
+      min-width: min(360px, 100%);
+      padding: 12px 14px;
+      border: 1px solid rgba(184, 75, 72, 0.42);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(184, 75, 72, 0.16), rgba(12, 17, 25, 0.88));
+      box-shadow: var(--shadow);
+    }
+
+    .current-state strong {
+      color: #fff4ed;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    .current-state span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
+
+    .nav-link {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(12, 18, 27, 0.74);
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+      border-color: rgba(125, 183, 214, 0.62);
+      background: rgba(125, 183, 214, 0.13);
+    }
+
+    main {
+      padding-top: 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+      gap: 22px;
+      align-items: stretch;
+      min-height: 520px;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy,
+    .session-panel,
+    .panel,
+    .card,
+    .scene,
+    .intel-item,
+    .quote,
+    .alert-strip {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(26px, 5vw, 56px);
+      background:
+        linear-gradient(145deg, rgba(8, 11, 18, 0.28), rgba(8, 11, 18, 0.94)),
+        linear-gradient(90deg, rgba(10, 16, 26, 0.97), rgba(10, 16, 26, 0.55)),
+        url("data:image/svg+xml,%3Csvg width='1400' height='780' viewBox='0 0 1400 780' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1400' height='780' fill='%23070a10'/%3E%3Cg stroke='%23374656' stroke-width='2' opacity='.62'%3E%3Cpath d='M188 60h1024l110 120v420l-142 116H232L82 602V178z' fill='%230b111a'/%3E%3Cpath d='M310 116h780l82 86v352l-104 86H334l-106-88V204z' fill='%230e1621'/%3E%3Cpath d='M520 116v524M880 116v524M228 352h944M310 204h780M334 640l210-288-234-236M1068 640 858 352l232-236'/%3E%3C/g%3E%3Cg fill='%23d6a84f' opacity='.68'%3E%3Crect x='660' y='342' width='72' height='20' rx='3'/%3E%3Crect x='684' y='300' width='24' height='104' rx='3' opacity='.42'/%3E%3C/g%3E%3Cg fill='%23b84b48' opacity='.38'%3E%3Crect x='188' y='178' width='62' height='8'/%3E%3Crect x='1150' y='580' width='78' height='8'/%3E%3C/g%3E%3Cg fill='%237db7d6' opacity='.22'%3E%3Ccircle cx='700' cy='352' r='168' fill='none' stroke='%237db7d6' stroke-width='2'/%3E%3Ccircle cx='700' cy='352' r='246' fill='none' stroke='%237db7d6' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") center / cover;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, transparent 0 7px, rgba(255, 255, 255, 0.025) 8px 9px);
+      pointer-events: none;
+    }
+
+    .hero-copy > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      margin-bottom: 22px;
+      max-width: 760px;
+    }
+
+    .hero-title .eyebrow {
+      color: var(--amber);
+      font-size: 0.78rem;
+    }
+
+    .hero-title h2 {
+      margin: 8px 0 12px;
+      font-size: 5.8rem;
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .hero-lines {
+      display: grid;
+      gap: 5px;
+      max-width: 650px;
+      color: var(--text);
+      font-size: 1.18rem;
+    }
+
+    .hero-lines p {
+      margin-bottom: 0;
+    }
+
+    .hero-final {
+      max-width: 760px;
+      margin: 28px 0 0;
+      color: #fff6e6;
+      font-size: 1.28rem;
+      font-weight: 650;
+    }
+
+    .session-panel {
+      display: grid;
+      align-content: start;
+      gap: 15px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(125, 183, 214, 0.08), transparent 35%),
+        rgba(10, 15, 23, 0.92);
+    }
+
+    .alert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 24px;
+      padding: 12px;
+      border-color: rgba(184, 75, 72, 0.55);
+      background: rgba(82, 23, 27, 0.40);
+    }
+
+    .alert-strip .terminal-label {
+      color: #ffd9d2;
+      font-size: 0.82rem;
+    }
+
+    .ticker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ticker span,
+    .badge,
+    .system-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      min-height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 0.71rem;
+    }
+
+    .ticker span {
+      color: #ffdad7;
+      border-color: rgba(184, 75, 72, 0.38);
+      background: rgba(184, 75, 72, 0.11);
+    }
+
+    .section {
+      display: none;
+      scroll-margin-top: 230px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+      margin: 0 0 18px;
+    }
+
+    .section-code {
+      color: var(--blue);
+      font-size: 0.75rem;
+    }
+
+    .section h2 {
+      margin: 4px 0 0;
+      font-size: 3rem;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-lede {
+      max-width: 860px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .panel,
+    .card {
+      padding: 18px;
+    }
+
+    .panel h3,
+    .card h3,
+    .scene h3 {
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .panel p:last-child,
+    .card p:last-child,
+    .scene p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      padding: 20px;
+      border-color: rgba(214, 168, 79, 0.36);
+      background:
+        linear-gradient(90deg, rgba(214, 168, 79, 0.14), transparent 55%),
+        rgba(15, 17, 22, 0.88);
+      color: #fff4dc;
+      font-size: 1.28rem;
+      font-weight: 650;
+    }
+
+    .tone-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tone-grid .badge:nth-child(3n) {
+      border-color: rgba(184, 75, 72, 0.34);
+      background: var(--red-soft);
+    }
+
+    .tone-grid .badge:nth-child(3n + 1) {
+      border-color: rgba(125, 183, 214, 0.32);
+      background: var(--blue-soft);
+    }
+
+    .tone-grid .badge:nth-child(3n + 2) {
+      border-color: rgba(214, 168, 79, 0.32);
+      background: var(--amber-soft);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+      padding: 8px 0;
+    }
+
+    .timeline-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      min-height: 58px;
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 28px;
+      bottom: -24px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .timeline-step:last-child::before {
+      display: none;
+    }
+
+    .node {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(125, 183, 214, 0.45);
+      border-radius: 50%;
+      background: var(--bg-2);
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+
+    .timeline-step strong {
+      display: block;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .timeline-step span {
+      display: block;
+      color: var(--dim);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .vertical-map {
+      display: grid;
+      gap: 10px;
+    }
+
+    .deck {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .deck::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--blue);
+      opacity: 0.72;
+    }
+
+    .deck.middle::before {
+      background: var(--amber);
+    }
+
+    .deck.lower::before {
+      background: var(--red);
+    }
+
+    .facts {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .fact {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .fact:last-child {
+      border-bottom: 0;
+    }
+
+    .fact dt {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .fact dd {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .character-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .character-card::after {
+      content: attr(data-file);
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      color: rgba(231, 237, 242, 0.12);
+      font-family: var(--mono);
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .character-card h3 {
+      padding-right: 70px;
+      margin-bottom: 2px;
+      font-size: 1.35rem;
+    }
+
+    .player {
+      margin-bottom: 14px;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .badge.green {
+      border-color: rgba(107, 168, 137, 0.38);
+      background: var(--green-soft);
+      color: #cde6d8;
+    }
+
+    .badge.amber {
+      border-color: rgba(214, 168, 79, 0.42);
+      background: var(--amber-soft);
+      color: #f2dda9;
+    }
+
+    .badge.red {
+      border-color: rgba(184, 75, 72, 0.48);
+      background: var(--red-soft);
+      color: #f3cbc8;
+    }
+
+    .badge.blue {
+      border-color: rgba(125, 183, 214, 0.42);
+      background: var(--blue-soft);
+      color: #d3edf8;
+    }
+
+    details {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    details + details {
+      margin-top: 10px;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    summary::after {
+      content: "+";
+      display: grid;
+      place-items: center;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--blue);
+      font-family: var(--mono);
+    }
+
+    details[open] summary::after {
+      content: "-";
+    }
+
+    .details-body {
+      padding: 0 14px 14px;
+      color: var(--muted);
+    }
+
+    .intel-list {
+      counter-reset: intel;
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .intel-item {
+      counter-increment: intel;
+      position: relative;
+      padding: 14px 14px 14px 58px;
+      background:
+        linear-gradient(90deg, rgba(125, 183, 214, 0.08), transparent 52%),
+        rgba(9, 14, 22, 0.82);
+    }
+
+    .intel-item::before {
+      content: counter(intel, decimal-leading-zero);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      color: var(--blue);
+      font-family: var(--mono);
+      font-weight: 800;
+    }
+
+    .faction-card {
+      border-top: 3px solid var(--blue);
+    }
+
+    .faction-card.special {
+      border-top-color: var(--red);
+    }
+
+    .faction-card.corporate {
+      border-top-color: var(--amber);
+    }
+
+    .faction-card.rebel {
+      border-top-color: var(--green);
+    }
+
+    .threat-level {
+      color: var(--dim);
+      font-size: 0.72rem;
+    }
+
+    .threats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .threats li,
+    .question-list li,
+    .checklist li {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .threats li {
+      padding: 10px 12px;
+      color: var(--muted);
+    }
+
+    .question-list,
+    .checklist {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .question-list li {
+      padding: 12px 14px;
+      color: #f0dfc0;
+      border-color: rgba(214, 168, 79, 0.22);
+      background: rgba(214, 168, 79, 0.08);
+    }
+
+    .scene {
+      padding: 0;
+      overflow: hidden;
+      background: rgba(10, 15, 23, 0.88);
+    }
+
+    .scene-header {
+      display: grid;
+      gap: 8px;
+      padding: 17px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .scene-header h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .scene-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .scene-quote {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-left: 3px solid var(--amber);
+      color: #ffe6b8;
+      background: rgba(214, 168, 79, 0.08);
+      font-weight: 700;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .compact-list li + li {
+      margin-top: 6px;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      color: var(--muted);
+    }
+
+    .checklist input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      accent-color: var(--red);
+    }
+
+    .note-principle {
+      border-left: 4px solid var(--red);
+      background: rgba(184, 75, 72, 0.09);
+    }
+
+    .footer-note {
+      margin: 28px 0 0;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 980px) {
+      .brand-row,
+      .hero,
+      .grid.two,
+      .grid.three,
+      .scene-body {
+        grid-template-columns: 1fr;
+      }
+
+      .current-state {
+        justify-self: stretch;
+      }
+
+      .hero {
+        min-height: 0;
+      }
+
+      h1 {
+        font-size: 3.7rem;
+      }
+
+      .hero-title h2 {
+        font-size: 4.4rem;
+      }
+
+      .section h2 {
+        font-size: 2.35rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .site-shell {
+        padding: 0 14px 40px;
+      }
+
+      .topbar {
+        margin: 0 -14px;
+        padding: 12px 14px 10px;
+      }
+
+      .section-header {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .session-panel,
+      .panel,
+      .card {
+        padding: 16px;
+      }
+
+      .fact {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .threats {
+        grid-template-columns: 1fr;
+      }
+
+      .intel-item {
+        padding-left: 48px;
+      }
+
+      h1 {
+        font-size: 2.45rem;
+      }
+
+      .hero-title h2 {
+        font-size: 3rem;
+      }
+
+      .hero-lines {
+        font-size: 1rem;
+      }
+
+      .hero-final,
+      .quote {
+        font-size: 1.08rem;
+      }
+
+      .section h2 {
+        font-size: 1.85rem;
+      }
+
+      .section {
+        scroll-margin-top: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <div>
+          <p class="brand-kicker">Archivo interceptado / célula menor</p>
+          <h1>ECLIPSE</h1>
+          <p class="subtitle">Dossier de dirección | Prólogo: Aleris-9</p>
+        </div>
+        <aside class="current-state" aria-label="Estado actual de la campaña">
+          <strong>Situación activa</strong>
+          <span>Marea Roja en fuga. Aleris-9 en alarma. Tarek sigue dentro de la estación.</span>
+        </aside>
+      </div>
+      <nav class="nav" aria-label="Navegación del dossier">
+        <button class="nav-link active" data-target="resumen">Resumen</button>
+        <button class="nav-link" data-target="aleris">Aleris-9</button>
+        <button class="nav-link" data-target="personajes">Personajes</button>
+        <button class="nav-link" data-target="descubierto">Lo descubierto</button>
+        <button class="nav-link" data-target="facciones">Facciones y amenazas</button>
+        <button class="nav-link" data-target="estado">Estado actual</button>
+        <button class="nav-link" data-target="escenas">Próximas escenas</button>
+        <button class="nav-link" data-target="consecuencias">Consecuencias abiertas</button>
+        <button class="nav-link" data-target="notas">Notas de dirección</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Portada del dossier">
+        <div class="hero-copy">
+          <div class="hero-title">
+            <span class="eyebrow">Dossier de dirección | Prólogo: Aleris-9</span>
+            <h2>ECLIPSE</h2>
+          </div>
+          <div class="hero-lines">
+            <p>Una estación logística decadente.</p>
+            <p>Un código de alto nivel.</p>
+            <p>Un niño dentro de una cámara blindada.</p>
+            <p>Una nave huyendo bajo fuego.</p>
+            <p>Un funcionario imperial ante una mentira que puede firmar.</p>
+          </div>
+          <p class="hero-final">La Rebelión no empieza con banderas. Empieza con gente que ya no puede fingir que no ha visto nada.</p>
+        </div>
+
+        <aside class="session-panel">
+          <div>
+            <span class="section-code">Vista rápida / apertura de sesión</span>
+            <h3>Ahora mismo</h3>
+            <p>Kael, Nimra y Rolan salen del hangar en la Marea Roja tras la muerte de un guardia. Tarek permanece en Aleris-9, útil para la versión oficial y vulnerable a la presión institucional.</p>
+          </div>
+          <dl class="facts">
+            <div class="fact">
+              <dt>Incidente</dt>
+              <dd>Hangar 17-B</dd>
+            </div>
+            <div class="fact">
+              <dt>Estado</dt>
+              <dd>Fuga en curso</dd>
+            </div>
+            <div class="fact">
+              <dt>Rastro</dt>
+              <dd>Transpondedor parcialmente comprometido</dd>
+            </div>
+            <div class="fact">
+              <dt>Presión</dt>
+              <dd>Interrogatorio, telemetría, informe oficial</dd>
+            </div>
+          </dl>
+          <div class="tone-grid" aria-label="Etiquetas de estado">
+            <span class="badge red">alarma activa</span>
+            <span class="badge amber">informe pendiente</span>
+            <span class="badge blue">SQ-112-E</span>
+            <span class="badge red">Nivel Tarkin</span>
+            <span class="badge amber">Marea Roja marcada</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="alert-strip" role="status">
+        <span class="terminal-label">ALERTA ALERIS-9</span>
+        <div class="ticker" aria-label="Alertas activas">
+          <span>INCIDENTE HANGAR 17-B</span>
+          <span>FUGA EN CURSO</span>
+          <span>GUARDIA MUERTO</span>
+          <span>INFORME PENDIENTE</span>
+        </div>
+      </div>
+
+      <!-- CONTENIDO EDITABLE: las secciones siguientes contienen todo el material de campaña. -->
+      <section id="resumen" class="section active">
+        <div class="section-header">
+          <div>
+            <span class="section-code">01 / Resumen operativo</span>
+            <h2>Qué es Eclipse</h2>
+          </div>
+          <span class="system-tag">tono: serio / político / clandestino</span>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <p>Eclipse es una campaña de espionaje, clandestinidad y desgaste humano ambientada en los años previos a Scarif. Los personajes forman parte, directa o indirectamente, de una red vinculada a Luthen Rael. No son héroes visibles ni figuras legendarias. Son personas pequeñas, empujadas hacia decisiones cada vez más peligrosas, cuyas acciones acabarán teniendo consecuencias mucho mayores de lo que imaginan.</p>
+            <details>
+              <summary>Evolución emocional de campaña</summary>
+              <div class="details-body">
+                <div class="timeline">
+                  <div class="timeline-step"><span class="node">01</span><div><strong>Inquietud</strong><span>Algo no encaja, pero todavía puede fingirse normalidad.</span></div></div>
+                  <div class="timeline-step"><span class="node">02</span><div><strong>Paranoia</strong><span>Cada favor, registro o silencio empieza a tener precio.</span></div></div>
+                  <div class="timeline-step"><span class="node">03</span><div><strong>Desesperación</strong><span>La doble vida ya no protege: consume.</span></div></div>
+                  <div class="timeline-step"><span class="node">04</span><div><strong>Paranoia herida</strong><span>El miedo deja de ser abstracto y se vuelve personal.</span></div></div>
+                  <div class="timeline-step"><span class="node">05</span><div><strong>Derrota</strong><span>El Imperio gana incluso cuando pierde una escena.</span></div></div>
+                  <div class="timeline-step"><span class="node">06</span><div><strong>Sacrificio</strong><span>Salvar algo implica perder algo propio.</span></div></div>
+                  <div class="timeline-step"><span class="node">07</span><div><strong>Esperanza amarga</strong><span>La grieta queda abierta, aunque nadie recuerde los nombres.</span></div></div>
+                </div>
+              </div>
+            </details>
+          </article>
+          <article class="grid">
+            <div class="quote">No fueron héroes. No fueron símbolos. Fueron la grieta que el Imperio no vio abrirse bajo sus pies.</div>
+            <div class="panel">
+              <h3>Tono de campaña</h3>
+              <div class="tone-grid">
+                <span class="badge blue">Espionaje</span>
+                <span class="badge amber">Doble vida</span>
+                <span class="badge red">Clandestinidad</span>
+                <span class="badge blue">Paranoia</span>
+                <span class="badge amber">Sacrificio</span>
+                <span class="badge red">Coste moral</span>
+                <span class="badge blue">Resistencia invisible</span>
+                <span class="badge amber">Imperio sistémico</span>
+                <span class="badge red">Esperanza amarga</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="aleris" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">02 / Teatro de operaciones</span>
+            <h2>Aleris-9</h2>
+          </div>
+          <span class="system-tag">órbita de Lanthel-II</span>
+        </div>
+        <p class="section-lede">Aleris-9 es una estación orbital de transferencia civil-industrial situada en el sistema Lanthel, en órbita de Lanthel-II. Fue una estación comercial importante, pero ahora es una instalación decadente, sucia, parcialmente abandonada y administrada por el Imperio. Sigue funcionando como punto de paso barato entre rutas del Núcleo y el Borde Medio.</p>
+        <div class="grid two">
+          <article class="panel">
+            <h3>Ciudad orbital vertical</h3>
+            <div class="vertical-map">
+              <div class="deck">
+                <h3>Arriba</h3>
+                <p>Oficinas, control, luz blanca, burocracia imperial, comunicaciones y muelles reservados. Frío, estéril, escaso tránsito.</p>
+              </div>
+              <div class="deck middle">
+                <h3>Centro</h3>
+                <p>Comercio, talleres, tránsito, cantinas, pasajeros, mercado gris, permisos arreglados y esperas demasiado largas.</p>
+              </div>
+              <div class="deck lower">
+                <h3>Abajo</h3>
+                <p>Hangares viejos, almacenes, tuberías, depósitos, zonas semiabandonadas, contrabando y secretos que la estación no admite.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Datos rápidos</h3>
+            <dl class="facts">
+              <div class="fact"><dt>Tipo</dt><dd>Estación orbital logística decadente.</dd></div>
+              <div class="fact"><dt>Ubicación</dt><dd>Sistema Lanthel, órbita de Lanthel-II.</dd></div>
+              <div class="fact"><dt>Autoridad visible</dt><dd>Comandante Halver Krann.</dd></div>
+              <div class="fact"><dt>Seguridad ordinaria</dt><dd>Seguridad Portuaria Imperial. Capitana Veyra Dorn como rostro operativo posible.</dd></div>
+              <div class="fact"><dt>Capa oculta</dt><dd>Personal especial vinculado a operaciones imperiales sensibles.</dd></div>
+              <div class="fact"><dt>Estado</dt><dd>Cuarentena administrativa parcial tras el incidente del hangar.</dd></div>
+              <div class="fact"><dt>Ambiente</dt><dd>Asfixiante, gris, sucio, vigilado.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="personajes" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">03 / Activos en campo</span>
+            <h2>Personajes</h2>
+          </div>
+          <span class="system-tag">información asimétrica</span>
+        </div>
+        <div class="grid three">
+          <article class="card character-card" data-file="TJ">
+            <h3>Tarek Jenson</h3>
+            <p class="player">Jugador: Sten</p>
+            <p><strong>Perfil:</strong> funcionario imperial del Ministerio de Logística y Abastecimiento Interior.</p>
+            <p><strong>Posición inicial:</strong> auditor enviado a Aleris-9.</p>
+            <p><strong>Función dramática:</strong> hombre del sistema que empieza a ver las grietas.</p>
+            <p><strong>Estado actual:</strong> sigue dentro de la estación, no aparentemente comprometido, pero ha intervenido en la liberación de los detenidos.</p>
+            <p><strong>Tensión actual:</strong> puede ser interrogado y observado por fuerzas especiales imperiales.</p>
+            <p><strong>Deuda moral posible:</strong> firmar, deformar u ocultar parte de la verdad oficial sobre la fuga.</p>
+            <div class="status-row">
+              <span class="badge green">Estado: bajo observación</span>
+              <span class="badge amber">Riesgo: medio</span>
+              <span class="badge blue">Secreto: vio demasiado</span>
+            </div>
+            <details>
+              <summary>Próxima presión narrativa</summary>
+              <div class="details-body">Aceptar una versión oficial que le salva mientras condena a otros, o quedarse marcado por no colaborar.</div>
+            </details>
+          </article>
+
+          <article class="card character-card" data-file="KD">
+            <h3>Kael Dyran</h3>
+            <p class="player">Jugador: David</p>
+            <p><strong>Perfil:</strong> fugitivo, impulsivo, noble pero peligroso para sí mismo.</p>
+            <p><strong>Vínculo:</strong> Nimra, amiga y posible ancla emocional.</p>
+            <p><strong>Posición inicial:</strong> refugiado precario en Aleris-9 con documentación incompleta/falsa.</p>
+            <p><strong>Estado actual:</strong> ha huido de la estación en la nave de Rolan junto con Nimra.</p>
+            <p><strong>Tensión actual:</strong> ha participado en una huida violenta con un guardia muerto.</p>
+            <p><strong>Pregunta dramática:</strong> ¿su impulso fue un acto aislado o el nacimiento de una convicción?</p>
+            <div class="status-row">
+              <span class="badge amber">Estado: libre</span>
+              <span class="badge red">Riesgo: alto</span>
+              <span class="badge blue">Secreto: identidad rota</span>
+            </div>
+            <details>
+              <summary>Próxima presión narrativa</summary>
+              <div class="details-body">Mirar el coste real del disparo: Nimra, el guardia muerto y el rastro que deja la huida.</div>
+            </details>
+          </article>
+
+          <article class="card character-card" data-file="RK">
+            <h3>Rolan Kaine</h3>
+            <p class="player">Jugador: Miguel Ángel</p>
+            <p><strong>Perfil:</strong> contrabandista/comerciante solitario, con contactos y pasado herido por el Imperio.</p>
+            <p><strong>Nave:</strong> Marea Roja.</p>
+            <p><strong>Función dramática:</strong> observador, protector y posible pastor de la célula naciente.</p>
+            <p><strong>Estado actual:</strong> ha sacado a Kael y Nimra de Aleris-9, pero su nave y uno de sus transpondedores han quedado comprometidos.</p>
+            <p><strong>Tensión actual:</strong> ya no es solo transportista, ahora está implicado en una fuga violenta.</p>
+            <div class="status-row">
+              <span class="badge red">Estado: comprometido</span>
+              <span class="badge red">Riesgo: alto</span>
+              <span class="badge blue">Secreto: rutas y contactos</span>
+            </div>
+            <details>
+              <summary>Próxima presión narrativa</summary>
+              <div class="details-body">Quemar un código, perder una ruta segura o decidir si protege a los fugitivos como algo más que carga.</div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section id="descubierto" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">04 / Expediente Aleris-9</span>
+            <h2>Lo descubierto</h2>
+          </div>
+          <span class="system-tag">clasificación parcial</span>
+        </div>
+        <ol class="intel-list">
+          <li class="intel-item">Aleris-9 no es solo una estación logística gris. Funciona como nodo encubierto de transferencia y manipulación de materiales sensibles.</li>
+          <li class="intel-item">Hay un código de alto nivel vinculado a SQ-112-E y marcado como Nivel Tarkin. Esto indica que no se trata de contrabando menor ni corrupción local.</li>
+          <li class="intel-item">En el hangar 17-B, una zona vieja casi fuera de uso, los personajes encontraron una cámara de transporte blindada imperial.</li>
+          <li class="intel-item">La cámara estaba conectada a una derivación energética no declarada. La estación miente sobre parte de su consumo.</li>
+          <li class="intel-item">Dentro de la cámara había un niño en un módulo criogénico/incubadora tecnológica, con intervención quirúrgica, cibernética o experimental.</li>
+          <li class="intel-item">El dispositivo tenía una marca o huella de Cygnus Engineering.</li>
+          <li class="intel-item">Tras el descubrimiento, la estación no entró en pánico, sino en orden: cierre administrativo, controles, revisión de documentación y reescritura de lo ocurrido.</li>
+          <li class="intel-item">Nimra fue retenida por documentación insuficiente, pero fue liberada.</li>
+          <li class="intel-item">Había al menos dos hombres con uniforme gris imperial sin identificación clara, conectados con el comandante de la estación.</li>
+          <li class="intel-item">Kael, Nimra y Rolan han huido de la estación tras matar a un guardia.</li>
+        </ol>
+      </section>
+
+      <section id="facciones" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">05 / Fuerzas activas</span>
+            <h2>Facciones y amenazas</h2>
+          </div>
+          <span class="system-tag">control fragmentado</span>
+        </div>
+        <div class="grid two">
+          <article class="card faction-card">
+            <span class="threat-level">Imperio visible</span>
+            <h3>Orden administrativo</h3>
+            <p>Comandante Halver Krann, Seguridad Portuaria Imperial, administración, registros, controles de acceso y vigilancia ordinaria.</p>
+            <p><strong>Función:</strong> mantener la apariencia de orden.</p>
+          </article>
+          <article class="card faction-card special">
+            <span class="threat-level">Capa especial imperial</span>
+            <h3>Contención y mentira</h3>
+            <p>Hombres de uniforme gris sin identificación clara. Posible unidad especial asociada a operaciones sensibles. Conexión con Cygnus Engineering y el asunto SQ-112-E.</p>
+            <p><strong>Posible comandante:</strong> Varik Sorn o nombre equivalente.</p>
+            <p><strong>Función:</strong> contener, ocultar, clasificar, reescribir incidentes.</p>
+          </article>
+          <article class="card faction-card corporate">
+            <span class="threat-level">Cygnus Engineering</span>
+            <h3>Frío técnico-industrial</h3>
+            <p>Corporación o estructura técnico-industrial asociada al dispositivo encontrado. Debe sentirse como una presencia fría, no como una empresa malvada de cartel luminoso.</p>
+            <p><strong>Función:</strong> investigación, tecnología, experimentación, logística negra.</p>
+          </article>
+          <article class="card faction-card rebel">
+            <span class="threat-level">Red de Yaris Mahata / Luthen</span>
+            <h3>La chispa observada</h3>
+            <p>Yaris Mahata ha ido identificando personas útiles para una futura célula. Tarek fue manipulado indirectamente hacia Aleris. Kael fue redirigido tras su huida. Rolan fue usado como observador/protector con la instrucción de detectar “chispa”.</p>
+          </article>
+        </div>
+        <p class="quote" style="margin-top:16px;">Nadie controla del todo Aleris-9. Cada facción controla una puerta, un registro, un silencio o una mentira.</p>
+      </section>
+
+      <section id="estado" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">06 / Abrir antes de dirigir</span>
+            <h2>Situación al inicio de la próxima sesión</h2>
+          </div>
+          <span class="system-tag">fuga en curso</span>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <h3>Marea Roja</h3>
+            <p>Kael, Nimra y Rolan están a bordo de la Marea Roja, saliendo del hangar tras matar a un guardia imperial. Las alarmas suenan en Aleris-9. La nave logra abandonar físicamente el hangar, pero aún debe sobrevivir a la respuesta inmediata de la estación.</p>
+          </article>
+          <article class="panel">
+            <h3>Tarek</h3>
+            <p>Tarek está en la estación. Sigue aparentemente limpio, pero ha intervenido de algún modo en la liberación de los detenidos. Puede ser llamado como testigo, interrogado como auditor o usado para construir una versión oficial de los hechos.</p>
+          </article>
+        </div>
+        <div class="panel" style="margin-top:16px;">
+          <h3>Estado de amenazas</h3>
+          <ul class="threats">
+            <li>Alarma activa.</li>
+            <li>Hangar comprometido.</li>
+            <li>Guardia muerto.</li>
+            <li>Marea Roja identificada parcialmente.</li>
+            <li>Transpondedor de Rolan comprometido.</li>
+            <li>Nimra liberada, pero ya marcada.</li>
+            <li>Tarek aún no acusado, pero observable.</li>
+            <li>Cygnus/Aurek o unidad especial puede intervenir.</li>
+          </ul>
+        </div>
+        <div class="panel" style="margin-top:16px;">
+          <h3>Preguntas inmediatas</h3>
+          <ul class="question-list">
+            <li>¿Consigue la Marea Roja entrar en hiperespacio sin ser rastreada?</li>
+            <li>¿Los TIE intentan destruirla o marcarla?</li>
+            <li>¿Quién toma el control de la investigación en Aleris?</li>
+            <li>¿Qué versión oficial se construye sobre la fuga?</li>
+            <li>¿Tarek firma, corrige o rechaza esa versión?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="escenas" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">07 / Preparación de sesión</span>
+            <h2>Próximas escenas</h2>
+          </div>
+          <span class="system-tag">acción hacia consecuencia</span>
+        </div>
+
+        <div class="grid">
+          <article class="scene">
+            <div class="scene-header">
+              <span class="badge red">Escena 1 / persecución espacial breve</span>
+              <h3>La salida de Aleris</h3>
+            </div>
+            <div class="scene-body">
+              <div>
+                <dl class="facts">
+                  <div class="fact"><dt>Activos</dt><dd>Rolan, Kael, Nimra.</dd></div>
+                  <div class="fact"><dt>Objetivo</dt><dd>Escapar de la estación y preparar salto al hiperespacio.</dd></div>
+                  <div class="fact"><dt>Oposición</dt><dd>Dos cazas TIE lanzados desde bahía lateral.</dd></div>
+                  <div class="fact"><dt>Tono</dt><dd>Desesperación, ruido, alarmas, cálculo incompleto, nave forzada.</dd></div>
+                </dl>
+                <p class="scene-quote">No están intentando destruirnos. Están leyéndonos.</p>
+              </div>
+              <div>
+                <p>No debe ser una gran batalla heroica, sino una huida sucia.</p>
+                <details open>
+                  <summary>Objetivos dramáticos</summary>
+                  <div class="details-body">
+                    <ul class="compact-list">
+                      <li>Que la fuga se sienta ganada.</li>
+                      <li>Que Rolan gane centralidad como dueño de la nave.</li>
+                      <li>Que Kael y Nimra sientan el coste del disparo en el hangar.</li>
+                      <li>Que la nave quede marcada o parcialmente identificada.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details>
+                  <summary>Posibles consecuencias</summary>
+                  <div class="details-body">
+                    <ul class="compact-list">
+                      <li>Transpondedor leído parcialmente.</li>
+                      <li>Uno de los TIE queda dañado pero transmite telemetría.</li>
+                      <li>La Marea Roja pierde una ruta segura.</li>
+                      <li>Nimra queda herida o en shock.</li>
+                      <li>Rolan debe quemar un código o contacto.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="scene">
+            <div class="scene-header">
+              <span class="badge amber">Escena 2 / presión institucional</span>
+              <h3>Interrogatorio de Tarek</h3>
+            </div>
+            <div class="scene-body">
+              <div>
+                <dl class="facts">
+                  <div class="fact"><dt>Activo</dt><dd>Tarek.</dd></div>
+                  <div class="fact"><dt>Oposición</dt><dd>Hombres de Cygnus o unidad especial imperial.</dd></div>
+                  <div class="fact"><dt>Objetivo</dt><dd>Reconstruir, deformar o controlar la versión oficial del incidente.</dd></div>
+                </dl>
+                <p>No debe sentirse como una detención clásica. Tarek no empieza como sospechoso principal, sino como testigo útil. El interrogatorio debe ser cortés, frío y amenazante por debajo.</p>
+                <p class="scene-quote">No buscamos culpables. Los culpables son fáciles. Buscamos vectores.</p>
+              </div>
+              <div>
+                <details open>
+                  <summary>Preguntas posibles</summary>
+                  <div class="details-body">
+                    <ul class="compact-list">
+                      <li>¿A qué hora accedió al bloque de retención?</li>
+                      <li>¿Quién le autorizó?</li>
+                      <li>¿Por qué estaba fuera del área ordinaria de auditoría?</li>
+                      <li>¿Qué irregularidades detectó?</li>
+                      <li>¿Reconoció a alguno de los detenidos?</li>
+                      <li>¿Por qué actuó antes de informar?</li>
+                    </ul>
+                  </div>
+                </details>
+                <details>
+                  <summary>Giro de la escena</summary>
+                  <div class="details-body">No buscan solo descubrir la verdad. Buscan ver si Tarek puede ser útil. El informe preliminar puede salvarle, pero desplaza la culpa hacia personal menor, mantenimiento o errores técnicos. Ahí nace su deuda moral.</div>
+                </details>
+                <details>
+                  <summary>Opciones de Tarek</summary>
+                  <div class="details-body">
+                    <ul class="compact-list">
+                      <li>Firmar el informe y quedar oficialmente limpio.</li>
+                      <li>Negarse y quedar bajo sospecha.</li>
+                      <li>Modificar una frase para reducir el daño, pero aceptar parte de la mentira.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="scene">
+            <div class="scene-header">
+              <span class="badge blue">Escena 3 / transición política</span>
+              <h3>La versión oficial</h3>
+            </div>
+            <div class="scene-body">
+              <div>
+                <dl class="facts">
+                  <div class="fact"><dt>Tipo</dt><dd>Cierre de sesión o transición.</dd></div>
+                  <div class="fact"><dt>Objetivo</dt><dd>Mostrar que el Imperio reescribe la realidad.</dd></div>
+                </dl>
+                <p class="scene-quote">El incidente no termina cuando los personajes huyen. Empieza cuando alguien escribe qué ocurrió.</p>
+              </div>
+              <div>
+                <details open>
+                  <summary>Contenido posible</summary>
+                  <div class="details-body">
+                    <ul class="compact-list">
+                      <li>Mensaje interno de Aleris.</li>
+                      <li>Comunicado administrativo.</li>
+                      <li>Orden de detención preventiva.</li>
+                      <li>Registro alterado.</li>
+                      <li>Imagen congelada de la Marea Roja.</li>
+                      <li>Nombre del guardia muerto.</li>
+                      <li>Personal de mantenimiento acusado.</li>
+                      <li>Tarek mencionado como colaborador en la preservación de registros.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="consecuencias" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">08 / Hilos vivos</span>
+            <h2>Consecuencias abiertas</h2>
+          </div>
+          <span class="system-tag">checklist editable</span>
+        </div>
+        <ul class="checklist">
+          <li><input type="checkbox" aria-label="La Marea Roja está comprometida"><span>La Marea Roja está comprometida.</span></li>
+          <li><input type="checkbox" aria-label="Rolan necesita reparar, cambiar códigos o buscar refugio"><span>Rolan necesita reparar, cambiar códigos o buscar refugio.</span></li>
+          <li><input type="checkbox" aria-label="Kael y Nimra necesitan nuevas identidades"><span>Kael y Nimra necesitan nuevas identidades.</span></li>
+          <li><input type="checkbox" aria-label="Nimra necesita reacción, agencia, miedo o rabia"><span>Nimra no puede quedar solo como “rescatada”: debe tener reacción, agencia, miedo o rabia.</span></li>
+          <li><input type="checkbox" aria-label="Tarek queda observado por la capa especial imperial"><span>Tarek queda observado por la capa especial imperial.</span></li>
+          <li><input type="checkbox" aria-label="El guardia muerto puede tener nombre, familia o expediente"><span>El guardia muerto puede tener nombre, familia o expediente.</span></li>
+          <li><input type="checkbox" aria-label="Cygnus Engineering queda vinculada al niño del módulo"><span>Cygnus Engineering queda vinculada al niño del módulo.</span></li>
+          <li><input type="checkbox" aria-label="SQ-112-E Nivel Tarkin sigue como pista mayor"><span>SQ-112-E / Nivel Tarkin debe seguir apareciendo como pista de una operación mayor.</span></li>
+          <li><input type="checkbox" aria-label="Aleris-9 puede volver como expediente trampa o herida"><span>Aleris-9 puede volver más adelante como expediente, trampa o herida.</span></li>
+          <li><input type="checkbox" aria-label="Yaris Mahata evalúa la viabilidad de la célula"><span>Yaris Mahata debe evaluar si los PJ han demostrado ser una célula viable o un problema incontrolable.</span></li>
+        </ul>
+      </section>
+
+      <section id="notas" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-code">09 / Criterio de dirección</span>
+            <h2>Notas de dirección</h2>
+          </div>
+          <span class="system-tag">no limpiar la fuga</span>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <p>No hay que forzar que Aleris dure más. La estación ya ha cumplido una función importante: unir a los personajes, revelar una capa de horror imperial y producir el primer acto irreversible. Lo importante ahora es no convertir la fuga en algo limpio.</p>
+            <p>La campaña debe avanzar desde la acción hacia la consecuencia. La persecución espacial debe dejar marca técnica. El interrogatorio de Tarek debe dejar marca moral. La versión oficial debe dejar marca política.</p>
+          </article>
+          <article class="panel note-principle">
+            <h3>Principios</h3>
+            <p><strong>No castigar a los jugadores por huir.</strong> Convertir la huida en deuda, rastro y relato manipulable.</p>
+            <p><strong>Eclipse no trata solo de lo que ocurre,</strong> sino de quién consigue imponer la versión oficial de lo ocurrido.</p>
+          </article>
+        </div>
+        <p class="footer-note">Archivo local autocontenido. Edita textos directamente en este HTML.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const navButtons = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = Array.from(document.querySelectorAll(".section"));
+
+    function showSection(id) {
+      sections.forEach((section) => {
+        section.classList.toggle("active", section.id === id);
+      });
+      navButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.target === id);
+      });
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      history.replaceState(null, "", `#${id}`);
+    }
+
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => showSection(button.dataset.target));
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const initial = window.location.hash.replace("#", "");
+      if (initial && document.getElementById(initial)) {
+        showSection(initial);
+      }
+    });
+  </script>
+</body>
+</html>
