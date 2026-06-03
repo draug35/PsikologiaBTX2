@@ -2,9 +2,32 @@
 import "../styles/global.css";
 import { sitePath } from "../lib/paths";
 
+type NavLink = {
+  href: string;
+  label: string;
+};
+
 const {
   title,
-  description = "Historia PAU / EBaU azterketa prestatzeko gida praktikoa."
+  description = "Historia PAU / EBaU azterketa prestatzeko gida praktikoa.",
+  brandHref = "/historia-pau/",
+  brandText = "Historia PAU / EBaU",
+  brandAriaLabel = "Historia PAU / EBaU gida",
+  footerText = "PAU / EBaU Historia prestatzeko gida praktikoa.",
+  navLinks = [
+    { href: "/historia-pau/#azterketa", label: "Azterketa" },
+    { href: "/historia-pau/#materialak", label: "Materialak" },
+    { href: "/historia-pau/#metodoa", label: "Metodoa" },
+    { href: "/historia-pau/#kontrola", label: "Kontrola" }
+  ]
+}: {
+  title?: string;
+  description?: string;
+  brandHref?: string;
+  brandText?: string;
+  brandAriaLabel?: string;
+  footerText?: string;
+  navLinks?: NavLink[];
 } = Astro.props;
 ---
 
@@ -18,22 +41,19 @@ const {
   </head>
   <body class="history-site">
     <header class="site-header history-header">
-      <a class="brand" href={sitePath("/historia-pau/")} aria-label="Historia PAU / EBaU gida">
+      <a class="brand" href={sitePath(brandHref)} aria-label={brandAriaLabel}>
         <span class="brand-mark history-brand-mark">H</span>
-        <span>Historia PAU / EBaU</span>
+        <span>{brandText}</span>
       </a>
       <nav class="main-nav" aria-label="Gidaren nabigazioa">
-        <a href={sitePath("/historia-pau/#azterketa")}>Azterketa</a>
-        <a href={sitePath("/historia-pau/#materialak")}>Materialak</a>
-        <a href={sitePath("/historia-pau/#metodoa")}>Metodoa</a>
-        <a href={sitePath("/historia-pau/#kontrola")}>Kontrola</a>
+        {navLinks.map((link) => <a href={sitePath(link.href)}>{link.label}</a>)}
       </nav>
     </header>
     <main>
       <slot />
     </main>
     <footer class="site-footer history-footer">
-      <p>PAU / EBaU Historia prestatzeko gida praktikoa.</p>
+      <p>{footerText}</p>
     </footer>
   </body>
 </html>

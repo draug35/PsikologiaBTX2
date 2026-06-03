@@ -1,0 +1,524 @@
+---
+import HistoryLayout from "../layouts/HistoryLayout.astro";
+import { sitePath } from "../lib/paths";
+
+const navLinks = [
+  { href: "/historia-uda/#lana", label: "Lana" },
+  { href: "/historia-uda/#blokeak", label: "Blokeak" },
+  { href: "/historia-uda/#giltzak", label: "10 giltzak" },
+  { href: "/historia-uda/#entrega", label: "Entrega" },
+  { href: "/historia-uda/#ebaluazioa", label: "Ebaluazioa" }
+];
+
+const workParts = [
+  {
+    label: "A atala",
+    title: "4 bloke historiko gidatuak",
+    text: "Bloke bakoitzean ideia nagusia, 5 kontzeptu, kausa-ondorio eskema eta galdera labur bat landuko dituzu."
+  },
+  {
+    label: "B atala",
+    title: "10 giltza historiko",
+    text: "Kontzeptu bakoitza definitu, denboran eta espazioan kokatu, adibide batekin azaldu eta gaur egungo munduarekin lotuko duzu."
+  },
+  {
+    label: "Amaiera",
+    title: "Azken sintesia",
+    text: "500-700 hitzeko testu batean gaur egungo mundua ulertzeko hiru prozesu historiko garrantzitsuenak justifikatuko dituzu."
+  }
+];
+
+const roadmapSteps = [
+  {
+    number: "01",
+    title: "Kokatu",
+    text: "Lehenik, garai bakoitza denboran eta espazioan jarri."
+  },
+  {
+    number: "02",
+    title: "Ulertu",
+    text: "Ondoren, kontzeptuak zure hitzekin definitu eta adibideekin lotu."
+  },
+  {
+    number: "03",
+    title: "Lotu",
+    text: "Kausa-ondorioak, jarraitutasunak eta hausturak bilatu."
+  },
+  {
+    number: "04",
+    title: "Defendatu",
+    text: "Azkenik, lana ahoz azaldu dokumentua irakurri gabe."
+  }
+];
+
+const historicalBlocks = [
+  {
+    period: "XVIII-XIX. mendeak",
+    title: "Industria Iraultza eta gizarte industrialaren sorrera",
+    idea: "Zer aldaketa historiko nagusi gertatu zen ekoizteko moduan, lan egiteko eran, hirietan eta klase sozialen antolaketan?",
+    concepts: ["Industria Iraultza", "kapitalismoa", "proletariotza", "burgesia", "urbanizazioa"],
+    causeEffect: [
+      "2 kausa: berrikuntza teknikoak, kapital metaketa, merkatuen hazkundea edo nekazaritzako aldaketak.",
+      "2 ondorio: hiri industrialen hazkundea, langile-klasearen sorrera, lan-baldintza berriak edo kapitalismo industriala.",
+      "Lotura bat: langile-mugimenduaren sorrera, liberalismo ekonomikoa edo imperialismoaren hedapena."
+    ],
+    question: "Zergatik esan dezakegu Industria Iraultzak ez zuela ekonomia bakarrik aldatu, gizartea osoa baizik?"
+  },
+  {
+    period: "XIX. mendea",
+    title: "Liberalismoa, nazionalismoa eta langile-mugimendua",
+    idea: "Nola aldatu ziren boterea, herritartasuna, nazioa eta langileen eskubideen aldeko borroka XIX. mendean?",
+    concepts: ["liberalismoa", "nazionalismoa", "subiranotasuna", "sindikatuak", "sozialismoa"],
+    causeEffect: [
+      "2 kausa: Ilustrazioaren ideiak, Antzinako Erregimenaren krisia, iraultza liberalak edo industrializazioa.",
+      "2 ondorio: estatu liberalen sorrera, nazio-estatuen eraikuntza, langileen antolaketa edo gatazka sozial berriak.",
+      "Lotura bat: Italiaren eta Alemaniaren batasunak, 1848ko iraultzak edo langile-mugimenduaren hazkundea."
+    ],
+    question: "Zergatik bihurtu ziren liberalismoa eta nazionalismoa XIX. mendeko ideologia nagusi?"
+  },
+  {
+    period: "1870-1918",
+    title: "Imperialismoa, Lehen Mundu Gerra eta Errusiako Iraultza",
+    idea: "Nola lotu ziren Europako potentzien lehia, kolonialismoa, gerra totala eta iraultza politiko-soziala?",
+    concepts: ["imperialismoa", "kolonialismoa", "gerra totala", "boltxebikeak", "iraultza sozialista"],
+    causeEffect: [
+      "2 kausa: lehia ekonomikoa, nazionalismoa, aliantza-sistemak, militarismoa edo kolonia berrien bila ibiltzea.",
+      "2 ondorio: Europako mapa politikoaren aldaketa, gizarteen militarizazioa, Errusiako Iraultza edo sistema liberalaren krisia.",
+      "Lotura bat: gerraosteko krisia, faxismoen gorakada edo XX. mendeko nazioarteko tentsioak."
+    ],
+    question: "Zergatik izan zen Lehen Mundu Gerra mundu zaharraren krisia?"
+  },
+  {
+    period: "1919-1947",
+    title: "Faxismoak, Bigarren Mundu Gerra eta Gerra Hotzaren hasiera",
+    idea: "Zergatik ahuldu ziren demokrazia liberalak eta nola sortu zen mundu bipolarraren hasiera?",
+    concepts: ["faxismoa", "nazismoa", "totalitarismoa", "Bigarren Mundu Gerra", "Gerra Hotza"],
+    causeEffect: [
+      "2 kausa: gerraosteko frustrazioa, 1929ko krisia, beldur soziala, propaganda edo demokrazia liberalen ahultasuna.",
+      "2 ondorio: diktadura totalitarioak, genozidioa eta suntsiketa masiboa, NBEren sorrera edo AEB-SESBen arteko tentsioa.",
+      "Lotura bat: Gerra Hotzaren hasiera, deskolonizazioa edo gaur egungo nazioarteko ordenaren jatorria."
+    ],
+    question: "Zergatik erraztu zuten gerraosteko krisiek faxismoen gorakada?"
+  }
+];
+
+const keys = [
+  {
+    title: "Industrializazioa",
+    scope: "XVIII. mendearen amaieratik aurrera, batez ere Britainia Handian hasi eta Europan zehar hedatua.",
+    importance: "Ekoizpena, lana, hiriak eta gizarte-klaseak errotik aldatu zituen.",
+    example: "Ehungintza mekanizatua edo lurrun-makinaren erabilera.",
+    today: "Gaur egungo ekonomia industrial eta teknologikoaren oinarriak ulertzen laguntzen du."
+  },
+  {
+    title: "Kapitalismoa",
+    scope: "Aro Garaikidean indartu zen sistema ekonomikoa, merkatuaren eta kapital pribatuaren inguruan.",
+    importance: "Ekoizpena eta aberastasuna antolatzeko modu nagusietako bat bihurtu zen.",
+    example: "Fabriken sorrera eta enpresarien inbertsioa.",
+    today: "Lan-harremanak, kontsumoa eta desberdintasun ekonomikoak aztertzeko gakoa da."
+  },
+  {
+    title: "Liberalismoa",
+    scope: "XVIII. eta XIX. mendeetan indartu zen, iraultza liberalekin eta konstituzionalismoarekin lotuta.",
+    importance: "Eskubideak, konstituzioa, botere-banaketa eta herritartasun politikoa defendatu zituen.",
+    example: "Frantziako Iraultzaren ondorengo konstituzioak edo Cadizko Konstituzioa.",
+    today: "Demokrazia parlamentarioen hizkuntza politikoaren parte da oraindik."
+  },
+  {
+    title: "Nazionalismoa",
+    scope: "XIX. mendean bereziki indartu zen Europan, nazio-estatuen eraikuntzarekin.",
+    importance: "Nazioa komunitate politiko gisa ulertzeko modua zabaldu zuen.",
+    example: "Italiaren edo Alemaniaren batasuna.",
+    today: "Estatuen, identitate kolektiboen eta gatazka politiko batzuen azalpen historikoa ematen du."
+  },
+  {
+    title: "Langile-mugimendua",
+    scope: "Industrializazioarekin batera garatu zen, XIX. mendetik aurrera.",
+    importance: "Langileen eskubideen aldeko borroka antolatu zuen: soldatak, ordutegiak, sindikatuak eta babes soziala.",
+    example: "Sindikatuen sorrera edo greba industrialak.",
+    today: "Lan-eskubideak eta ongizate-estatua ulertzeko ezinbestekoa da."
+  },
+  {
+    title: "Imperialismoa",
+    scope: "XIX. mendearen amaieran eta XX.aren hasieran, Europako potentzien hedapen kolonialarekin.",
+    importance: "Munduko lurralde, ekonomia eta botere-harreman asko berrantolatu zituen.",
+    example: "Afrikaren banaketa koloniala.",
+    today: "Desberdintasun globalak eta nazioarteko harreman batzuk ulertzeko lagungarria da."
+  },
+  {
+    title: "Gerra totala",
+    scope: "XX. mendeko gerra handietan, bereziki Lehen eta Bigarren Mundu Gerretan.",
+    importance: "Gerra ez zen soilik frontean gertatu: ekonomia, propaganda, zibilak eta industria osoa mobilizatu ziren.",
+    example: "Lehen Mundu Gerrako lubakiak eta atzeguardiaren mobilizazioa.",
+    today: "Gerra modernoen eskala soziala eta politikoa ulertzeko balio du."
+  },
+  {
+    title: "Iraultza sozialista",
+    scope: "XX. mendearen hasieran, batez ere Errusiako Iraultzarekin lotuta.",
+    importance: "Kapitalismoaren alternatiba politiko eta ekonomiko bat eraikitzeko saiakera izan zen.",
+    example: "1917ko Errusiako Iraultza eta boltxebikeen boterea.",
+    today: "XX. mendeko ideologia, gatazka eta Gerra Hotzaren jatorria ulertzen laguntzen du."
+  },
+  {
+    title: "Faxismoa eta nazismoa",
+    scope: "Gerra arteko Europan, bereziki Italian eta Alemanian.",
+    importance: "Demokrazia liberalaren krisiaren eta totalitarismoaren adibide muturrekoak izan ziren.",
+    example: "Mussoliniren Italia edo Hitlerren Alemania.",
+    today: "Autoritarismoa, propaganda eta gorroto-politikak aztertzeko abisu historikoa dira."
+  },
+  {
+    title: "Gerra Hotza",
+    scope: "1945etik aurrera, AEBen eta SESBen arteko blokeen arteko lehiarekin.",
+    importance: "Mundu bipolarraren logika sortu zuen: aliantzak, arma nuklearrak, propaganda eta gatazka periferikoak.",
+    example: "Berlinen banaketa edo Koreako Gerra.",
+    today: "Gaur egungo nazioarteko harreman batzuk ulertzeko testuinguru historikoa ematen du."
+  }
+];
+
+const evaluation = [
+  {
+    weight: "%50",
+    title: "Dossier gidatua",
+    criteria: [
+      "Bloke guztiak osatuta daude.",
+      "Kontzeptuak argi eta erabilgarri definituta daude.",
+      "Kausa-ondorio loturak ulertzen dira.",
+      "Ez da azalpen generiko hutsa edo kopia-pila bat."
+    ]
+  },
+  {
+    weight: "%25",
+    title: "10 giltza historikoak",
+    criteria: [
+      "Definizioak zehatzak dira.",
+      "Kokapen historikoa egiten da.",
+      "Adibideak egokiak dira.",
+      "Gaur egungo lotura xume baina zentzuzkoa da."
+    ]
+  },
+  {
+    weight: "%25",
+    title: "Ahozko egiaztapena",
+    criteria: [
+      "Bere hitzekin azaltzen du.",
+      "Kontzeptuak lotzen ditu.",
+      "Gutxieneko ordena kronologikoa du.",
+      "Egindako lana ulertu duela erakusten du."
+    ]
+  }
+];
+
+const minimumCriteria = [
+  "XIX. eta XX. mendeko prozesu nagusiak denboran kokatzen ditut.",
+  "Industria Iraultza, liberalismoa, nazionalismoa, langile-mugimendua, imperialismoa, gerrak, faxismoak eta Gerra Hotza zer diren ulertzen dut.",
+  "Kausa eta ondorio batzuk bereizten ditut.",
+  "Kontzeptu historikoak elkarrekin lotzeko gai naiz.",
+  "Egin dudan lana ahoz defendatzeko gai naiz."
+];
+
+const workRhythm = [
+  "1. astea: irakurri orri osoa, antolatu dokumentua eta landu 1. blokea.",
+  "2. astea: landu 2. eta 3. blokeak, kontzeptuak definizio laburrekin idatziz.",
+  "3. astea: landu 4. blokea eta 10 giltzen lehen erdia.",
+  "4. astea: amaitu 10 giltzak, idatzi azken sintesia eta berrikusi dena ahoz azaltzeko."
+];
+
+const finalChecklist = [
+  "Dossierrak 10-15 orrialde ditu gehienez.",
+  "4 blokeak osatu ditut.",
+  "Bloke bakoitzean ideia nagusia, 5 kontzeptu, kausa-ondorio eskema eta galdera laburra daude.",
+  "10 giltza historikoak egitura berarekin landu ditut.",
+  "Azken sintesia 500-700 hitzekoa da.",
+  "Ez dut informazioa pilatu: ideiak ordenatu eta lotu ditut.",
+  "Nire lana ahoz azaltzeko gai naiz, dokumentua irakurri gabe."
+];
+
+const heroImage = sitePath("/images/historia-atlas-hero.png");
+---
+
+<HistoryLayout
+  title="Mundu garaikidea ulertzeko 10 giltza"
+  description="1. Batxilergoko Historia lantzeko udako gida autonomoa: dossier gidatua, hamar giltza historiko, azken sintesia eta ahozko egiaztapena."
+  brandHref="/historia-uda/"
+  brandText="Historia Uda"
+  brandAriaLabel="Historia udako lana"
+  footerText="Mundu garaikidea ulertzeko 10 giltza: udako Historia lana modu autonomoan egiteko gida."
+  navLinks={navLinks}
+>
+  <section class="summer-atlas-hero">
+    <img class="summer-atlas-image" src={heroImage} alt="" aria-hidden="true" loading="eager" />
+    <div class="summer-hero-shade" aria-hidden="true"></div>
+    <div class="summer-hero-inner">
+      <div class="summer-hero-copy">
+        <p class="summer-kicker">Udako Historia lana</p>
+        <h1>Mundu garaikidea ulertzeko 10 giltza</h1>
+        <p>
+          Ez da Historia osoa buruz ikastea. Helburua da prozesu nagusiak ulertzea, denboran
+          kokatzea eta zure hitzekin defendatzeko moduan antolatzea.
+        </p>
+        <div class="summer-hero-actions" aria-label="Udako lanaren atal nagusiak">
+          <a class="button primary" href="#lana">Lana ulertu</a>
+          <a class="button secondary" href="#blokeak">Blokeak ikusi</a>
+          <a class="button secondary" href="#entrega">Entrega</a>
+        </div>
+      </div>
+      <aside class="summer-brief" aria-label="Udako lanaren laburpena">
+        <div>
+          <span>10-15</span>
+          <p>orrialdeko dossier gidatua</p>
+        </div>
+        <div>
+          <span>4</span>
+          <p>bloke historiko nagusi</p>
+        </div>
+        <div>
+          <span>10</span>
+          <p>giltza historiko labur eta argi</p>
+        </div>
+        <strong>Classroom + 8-10 minutuko ahozkoa irailean</strong>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="guide-nav summer-quick-nav" aria-label="Udako lanaren atal azkarrak">
+    <a href="#lana">Lana</a>
+    <a href="#blokeak">4 blokeak</a>
+    <a href="#giltzak">10 giltzak</a>
+    <a href="#sintesia">Sintesia</a>
+    <a href="#entrega">Entrega</a>
+    <a href="#ebaluazioa">Ebaluazioa</a>
+    <a href="#kontrola">Kontrola</a>
+  </nav>
+
+  <section class="summer-roadmap" aria-label="Udako lanaren mapa">
+    <div class="summer-roadmap-copy">
+      <span>Lanaren mapa</span>
+      <strong>4 urrats, ez udako mamut bat</strong>
+    </div>
+    <ol>
+      {roadmapSteps.map((step) => (
+        <li>
+          <span>{step.number}</span>
+          <div>
+            <strong>{step.title}</strong>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section guide-section summer-section" id="lana">
+    <div class="section-heading summer-heading">
+      <p class="eyebrow">1. lana zertan datza</p>
+      <h2>Dossier laburra, pentsatua eta defendagarria</h2>
+      <p class="muted">
+        Ez da informazio asko pilatzea. Baloratuko dena da ideia nagusiak argi azaltzea,
+        prozesuak denboran kokatzea, kausak eta ondorioak bereiztea, eta kontzeptuen arteko loturak egitea.
+      </p>
+    </div>
+    <div class="summer-part-grid">
+      {workParts.map((part) => (
+        <article>
+          <span>{part.label}</span>
+          <h3>{part.title}</h3>
+          <p>{part.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section" id="blokeak">
+    <div class="section-heading summer-heading">
+      <p class="eyebrow">2. A atala</p>
+      <h2>4 bloke historiko gidatuak</h2>
+      <p class="muted">
+        Bloke bakoitzak egitura bera izango du. Erantzunak laburrak baina zehatzak izan behar dira:
+        ideia nagusia 5-8 lerrotan eta galdera laburra 15-20 lerrotan.
+      </p>
+    </div>
+    <div class="summer-block-list">
+      {historicalBlocks.map((block, index) => (
+        <article class="summer-block">
+          <div class="summer-block-number">{String(index + 1).padStart(2, "0")}</div>
+          <div class="summer-block-body">
+            <div class="summer-block-top">
+              <p class="summer-block-era">{block.period}</p>
+              <h3>{block.title}</h3>
+            </div>
+            <div class="summer-block-detail">
+              <h4>Ideia nagusia</h4>
+              <p>{block.idea}</p>
+            </div>
+            <div class="summer-block-detail">
+              <h4>5 kontzeptu</h4>
+              <ul class="tag-list">
+                {block.concepts.map((concept) => <li>{concept}</li>)}
+              </ul>
+            </div>
+            <div class="summer-block-detail">
+              <h4>Kausa-ondorio eskema</h4>
+              <ul class="check-list">
+                {block.causeEffect.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <div class="summer-question">
+              <strong>Galdera laburra:</strong>
+              <span>{block.question}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section" id="giltzak">
+    <div class="section-heading summer-heading">
+      <p class="eyebrow">3. B atala</p>
+      <h2>10 giltza historikoak</h2>
+      <p class="muted">
+        Giltza bakoitzean erantzun bost galdera: zer da, noiz eta non kokatzen da, zergatik da
+        garrantzitsua, zein adibide historiko du, eta gaur egungo munduarekin zer lotura txiki egin daiteke.
+      </p>
+    </div>
+    <div class="key-grid">
+      {keys.map((key, index) => (
+        <article class="key-card">
+          <div class="key-card-top">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{key.title}</h3>
+          </div>
+          <dl class="key-facts">
+            <div>
+              <dt>Noiz eta non?</dt>
+              <dd>{key.scope}</dd>
+            </div>
+            <div>
+              <dt>Zergatik da garrantzitsua?</dt>
+              <dd>{key.importance}</dd>
+            </div>
+            <div>
+              <dt>Adibidea</dt>
+              <dd>{key.example}</dd>
+            </div>
+            <div>
+              <dt>Gaur egungo lotura</dt>
+              <dd>{key.today}</dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section" id="sintesia">
+    <div class="formula-band summer-synthesis">
+      <div>
+        <p class="eyebrow">4. azken sintesia</p>
+        <h2>Hiru prozesu aukeratu, lotu eta justifikatu</h2>
+        <p>
+          Idatzi 500-700 hitzeko testu bat galdera honi erantzunez:
+          “Zein hiru prozesu historiko dira garrantzitsuenak gaur egungo mundua ulertzeko? Azaldu zergatik.”
+        </p>
+      </div>
+      <ol class="number-list synthesis-steps">
+        <li>Aukeratu hiru prozesu, ez hamar izen solte.</li>
+        <li>Azaldu bakoitza noiz eta zergatik den garrantzitsua.</li>
+        <li>Lotu prozesuak elkarrekin: kausak, ondorioak edo jarraitutasunak.</li>
+        <li>Amaitu ondorio argi batekin: zer ulertzen dugu hobeto gaur?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section" id="entrega">
+    <div class="delivery-layout">
+      <div class="content-section">
+        <p class="eyebrow">5. entrega</p>
+        <h2>Classroom + ahozko egiaztapena</h2>
+        <p>
+          Dossierra irailean entregatuko da. Classroom-en entregatzeko zeregina irakasleak jarriko du;
+          beraz, hemen ez dago esteka faltsurik edo ireki ezin den botoirik.
+        </p>
+        <ul class="check-list large">
+          <li>Entregagaia: 10-15 orrialdeko dossier gidatua.</li>
+          <li>Formatua: dokumentu digital ordenatua, izena eta atalak argi jarrita.</li>
+          <li>Ahozkoa: 8-10 minutuko elkarrizketa laburra irakaslearekin.</li>
+        </ul>
+      </div>
+      <aside class="note-panel oral-panel">
+        <h3>Ahozkoan galdetu daitekeena</h3>
+        <ol class="number-list">
+          <li>Azaldu zure hitzekin dossierreko giltza garrantzitsuena.</li>
+          <li>Lotu bi kontzeptu: adibidez, industrializazioa eta langile-mugimendua.</li>
+          <li>Zein prozesu historiko iruditzen zaizu erabilgarriena gaur egungo mundua ulertzeko?</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section" id="ebaluazioa">
+    <div class="section-heading summer-heading">
+      <p class="eyebrow">6. ebaluazioa</p>
+      <h2>Ulermena, ordena eta defentsa</h2>
+      <p class="muted">
+        Ez da baloratuko informazio asko pilatzea, baizik eta ideia nagusiak ulertzea,
+        ordenatzea, lotzea eta zure hitzekin defendatzea.
+      </p>
+    </div>
+    <div class="evaluation-grid">
+      {evaluation.map((item) => (
+        <article>
+          <strong>{item.weight}</strong>
+          <h3>{item.title}</h3>
+          <ul class="check-list">
+            {item.criteria.map((criterion) => <li>{criterion}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="minimum-panel">
+      <div>
+        <p class="eyebrow">Gainditzeko minimoa</p>
+        <h3>Gutxienez hau frogatu behar duzu</h3>
+      </div>
+      <ul class="check-list large">
+        {minimumCriteria.map((criterion) => <li>{criterion}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section">
+    <div class="method-layout">
+      <div class="content-section">
+        <p class="eyebrow">7. lan egiteko erritmoa</p>
+        <h2>Ez utzi dena azken astean</h2>
+        <ul class="check-list large">
+          {workRhythm.map((step) => <li>{step}</li>)}
+        </ul>
+      </div>
+      <aside class="note-panel copy-warning">
+        <h3>AIa eta kopia</h3>
+        <p>
+          Tresnak erabil ditzakezu ulertzeko edo antolatzeko, baina lana zure hitzekin azaldu behar duzu.
+          Testuak kopiatu edo automatikoki sortzen badituzu, ahozko egiaztapenean azkar ikusiko da.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section guide-section summer-section" id="kontrola">
+    <div class="final-check summer-final-check">
+      <div>
+        <p class="eyebrow">8. amaitu aurretik</p>
+        <h2>Azken kontrol-zerrenda</h2>
+        <p>
+          Hau dena baietz esan dezakezunean, lana ez dago soilik eginda: defendatzeko moduan dago.
+        </p>
+        <a class="text-link" href={sitePath("/historia-pau/")}>PAU Historia gida ere ikusi</a>
+      </div>
+      <ul class="check-list large">
+        {finalChecklist.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</HistoryLayout>

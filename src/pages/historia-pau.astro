@@ -1,5 +1,6 @@
 ---
 import HistoryLayout from "../layouts/HistoryLayout.astro";
+import { sitePath } from "../lib/paths";
 
 const examParts = [
   {
@@ -180,6 +181,7 @@ const slideMaterials = [
         <a class="button primary" href="#azterketa">Azterketa ulertu</a>
         <a class="button secondary" href="#metodoa">Metodoa</a>
         <a class="button secondary" href="#kontrola">Azken kontrola</a>
+        <a class="button secondary" href={sitePath("/historia-uda/")}>Udako lana</a>
       </div>
     </div>
     <aside class="exam-map" aria-label="Azterketaren mapa">
